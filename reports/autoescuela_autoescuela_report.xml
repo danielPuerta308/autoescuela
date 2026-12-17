@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_autoescuela" model="ir.actions.report">
+        <field name="name">Ficha de Autoescuela</field>
+        <field name="model">autoescuela.autoescuela</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">autoescuela.report_autoescuela_template</field>
+        <field name="report_file">autoescuela.report_autoescuela_template</field>
+        <field name="binding_model_id" ref="model_autoescuela_autoescuela"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_autoescuela_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Ficha de Autoescuela: <span t-field="o.name"/></h2>
+                        <p><strong>Domicilio:</strong> <span t-field="o.domicilio"/></p>
+                        <p><strong>Localidad:</strong> <span t-field="o.localidad"/> (<span t-field="o.provincia"/>)</p>
+                        <p><strong>Contacto:</strong> <span t-field="o.contacto"/></p>
+                        <h3>Profesores</h3>
+                        <ul>
+                            <li t-foreach="o.profesor_ids" t-as="p"><span t-field="p.name"/> - DNI: <span t-field="p.dni"/></li>
+                        </ul>
+                        <h3>Alumnos</h3>
+                        <ul>
+                            <li t-foreach="o.alumno_ids" t-as="a"><span t-field="a.name"/> - Matrícula: <span t-field="a.matricula"/></li>
+                        </ul>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

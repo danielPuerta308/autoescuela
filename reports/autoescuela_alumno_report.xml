@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_alumno" model="ir.actions.report">
+        <field name="name">Ficha de Alumno</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">autoescuela.report_alumno_template</field>
+        <field name="report_file">autoescuela.report_alumno_template</field>
+        <field name="binding_model_id" ref="model_autoescuela_alumno"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_alumno_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Ficha de Alumno: <span t-field="o.name"/></h2>
+                        <p><strong>DNI:</strong> <span t-field="o.dni"/></p>
+                        <p><strong>Matrícula:</strong> <span t-field="o.matricula"/></p>
+                        <p><strong>Contacto:</strong> <span t-field="o.domicilio"/></p>
+                        <p><strong>Autoescuela:</strong> <span t-field="o.autoescuela_id.name"/></p>
+                        <p><strong>Profesor habitual:</strong> <span t-field="o.profesor_id.name"/></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

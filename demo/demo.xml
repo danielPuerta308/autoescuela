@@ -1,30 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data>
-<!--
-          <record id="object0" model="autoescuela.autoescuela">
-            <field name="name">Object 0</field>
-            <field name="value">0</field>
-          </record>
+    <data noupdate="1">
+        <record id="autoescuela_demo_1" model="autoescuela.autoescuela">
+            <field name="name">Autoescuela Central</field>
+            <field name="domicilio">Calle Mayor 15</field>
+            <field name="localidad">Madrid</field>
+            <field name="provincia">Madrid</field>
+            <field name="contacto">910000001</field>
+        </record>
 
-          <record id="object1" model="autoescuela.autoescuela">
-            <field name="name">Object 1</field>
-            <field name="value">10</field>
-          </record>
+        <record id="profesor_demo_1" model="autoescuela.profesor">
+            <field name="name">Carlos Gomez</field>
+            <field name="dni">12345678A</field>
+            <field name="coche">Seat Ibiza</field>
+            <field name="matricula">1234ABC</field>
+            <field name="incorporacion">2022-03-01</field>
+            <field name="autoescuela_id" ref="autoescuela_demo_1"/>
+        </record>
 
-          <record id="object2" model="autoescuela.autoescuela">
-            <field name="name">Object 2</field>
-            <field name="value">20</field>
-          </record>
+        <record id="alumno_demo_1" model="autoescuela.alumno">
+            <field name="name">Laura Perez</field>
+            <field name="dni">87654321B</field>
+            <field name="domicilio">600112233</field>
+            <field name="matricula">MAT-001</field>
+            <field name="autoescuela_id" ref="autoescuela_demo_1"/>
+            <field name="profesor_id" ref="profesor_demo_1"/>
+        </record>
 
-          <record id="object3" model="autoescuela.autoescuela">
-            <field name="name">Object 3</field>
-            <field name="value">30</field>
-          </record>
-
-          <record id="object4" model="autoescuela.autoescuela">
-            <field name="name">Object 4</field>
-            <field name="value">40</field>
-          </record>
--->
+        <record id="examen_demo_1" model="autoescuela.examen">
+            <field name="name">EX-001</field>
+            <field name="fecha">2026-12-20</field>
+            <field name="carnet">B</field>
+            <field name="clases">15</field>
+            <field name="precio">250.0</field>
+            <field name="aprobado" eval="True"/>            
+            <field name="alumno_id" ref="alumno_demo_1"/>
+            <field name="autoescuela_ids" eval="[(4, ref('autoescuela_demo_1'))]"/>
+        </record>
     </data>
 </odoo>

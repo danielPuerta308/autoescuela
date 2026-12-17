@@ -31,6 +31,10 @@ Aplicacion para gestionar autoescuelas, profesores, alumnos y examenes.
         'views/autoescuela_alumno_view.xml',
         'views/autoescuela_examen_view.xml',
         'views/autoescuela_menus.xml',
+        'reports/autoescuela_autoescuela_report.xml',
+        'reports/autoescuela_profesor_report.xml',
+        'reports/autoescuela_alumno_report.xml',
+        'reports/autoescuela_examen_report.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
